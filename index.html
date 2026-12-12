@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Baraka Roastery & Kitchen — Qahvaxona va Oshxona</title>
+  <style>
+    :root {
+      --bg: #f6f1ea;
+      --surface: #fffdf9;
+      --surface-2: #ede4d7;
+      --text: #231811;
+      --muted: #6b584c;
+      --accent: #b45309;
+      --accent-dark: #92400e;
+      --olive: #3f5236;
+      --border: rgba(35, 24, 17, 0.12);
+      --radius: 18px;
+      --shadow: 0 16px 38px rgba(35, 24, 17, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .sans {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1140px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(246, 241, 234, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+    }
+
+    .brand {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 26px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .cart-trigger {
+      background: var(--text);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cart-count {
+      background: var(--accent);
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 76px 0 64px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-wrap {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--olive);
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 4.8vw, 3.7rem);
+      line-height: 1.1;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 em {
+      color: var(--accent);
+      font-style: italic;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.06rem;
+      max-width: 540px;
+      margin-bottom: 28px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--text);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-2);
+    }
+
+    .hero-showcase {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .daily-special {
+      background: var(--surface-2);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .special-tag {
+      display: inline-block;
+      background: var(--olive);
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hours-list {
+      display: grid;
+      gap: 10px;
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+
+    .hours-list div {
+      display: flex;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    /* Sections */
+    section {
+      padding: 78px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 42px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+    }
+
+    /* Menu Tabs & Grid */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 34px;
+    }
+
+    .tab-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 20px;
+    }
+
+    .dish-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .dish-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .dish-emoji {
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .dish-price {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 1.05rem;
+    }
+
+    .dish-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .dish-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+
+    .add-btn {
+      width: 100%;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .add-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Story & Reservation */
+    .split-section {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .quote-box {
+      background: var(--surface-2);
+      border-left: 4px solid var(--accent);
+      padding: 20px 22px;
+      border-radius: 0 14px 14px 0;
+      margin-top: 22px;
+      font-style: italic;
+    }
+
+    .form-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .msg {
+      margin-top: 12px;
+      color: var(--olive);
+      font-weight: 600;
+      font-size: 0.92rem;
+      min-height: 22px;
+    }
+
+    /* Drawer Cart */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(35, 24, 17, 0.55);
+      display: none;
+      justify-content: flex-end;
+      z-index: 500;
+    }
+
+    .drawer-overlay.open {
+      display: flex;
+    }
+
+    .drawer {
+      width: min(400px, 100%);
+      background: var(--surface);
+      height: 100%;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 0;
+      display: grid;
+      gap: 12px;
+      align-content: start;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    /* Footer */
+    footer {
+      padding: 36px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero-wrap,
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="sans">
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-mark">☕</span>
+        <span>Baraka Roastery</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#menyu">Menyu</a>
+        <a href="#biz-haqimizda">Bizning hikoya</a>
+        <a href="#band-qilish">Stol band qilish</a>
+      </nav>
+
+      <button class="cart-trigger" id="openCartBtn">
+        <span>Savatcha</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-wrap">
+        <div>
+          <span class="eyebrow sans">Toshkent • Har kuni 08:00 dan 23:00 gacha</span>
+          <h1>Yangi qovurilgan qahva va <em>issiq nonushtalar</em> maskani</h1>
+          <p class="sans">
+            Har tong yangi yopilgan kruassanlar, tabiiy mahsulotlardan tayyorlangan taomlar va
+            maxsus retsept asosidagi ichimliklar sizni kutmoqda.
+          </p>
+          <div class="btn-row sans">
+            <a href="#menyu" class="btn btn-primary">Menyuni ko‘rish</a>
+            <a href="#band-qilish" class="btn btn-outline">Stol band qilish</a>
+          </div>
+        </div>
+
+        <div class="hero-showcase sans">
+          <div class="daily-special">
+            <span class="special-tag">Bugungi tavsiya</span>
+            <h3 style="margin-bottom: 6px;">Pistali Raf + Bodomli Kruassan</h3>
+            <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 10px;">
+              Ertalabki maxsus to‘plam — 12:00 gacha 20% chegirma bilan.
+            </p>
+            <strong style="color: var(--accent); font-size: 1.15rem;">54 000 so‘m</strong>
+          </div>
+
+          <div class="hours-list">
+            <div><span>Dushanba – Juma</span><strong>08:00 – 23:00</strong></div>
+            <div><span>Shanba – Yakshanba</span><strong>09:00 – 00:00</strong></div>
+            <div style="border: none; padding: 0;"><span>Manzil</span><strong>Toshkent, Taras Shevchenko 24</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENYU -->
+    <section id="menyu">
+      <div class="container">
+        <div class="section-title">
+          <h2>Bizning Menyu</h2>
+          <p class="sans">Yoqtirgan taom yoki ichimligingizni tanlab, savatchaga qo‘shing.</p>
+        </div>
+
+        <div class="tabs sans" id="categoryTabs">
+          <button class="tab-btn active" data-cat="all">Barchasi</button>
+          <button class="tab-btn" data-cat="qahva">Qahva va Choy</button>
+          <button class="tab-btn" data-cat="nonushta">Nonushtalar</button>
+          <button class="tab-btn" data-cat="shirinlik">Shirinliklar</button>
+        </div>
+
+        <div class="menu-grid sans" id="menuGrid"></div>
+      </div>
+    </section>
+
+    <!-- HIKOYA VA STOL BAND QILISH -->
+    <section id="biz-haqimizda" class="split-section">
+      <div class="container two-col">
+        <div>
+          <span class="eyebrow sans">Biz haqimizda</span>
+          <h2 style="font-size: 2rem; margin-bottom: 14px;">Har bir piyolada sifat va mehr</h2>
+          <p class="sans" style="color: var(--muted); margin-bottom: 14px;">
+            2021-yilda kichik qahva qovurish ustaxonasi sifatida ish boshlaganmiz. Bugun esa do‘stlar
+            uchrashuvi, ish suhbatlari va oilaviy nonushtalar uchun sevimli maskanga aylandik.
+          </p>
+          <p class="sans" style="color: var(--muted);">
+            Barcha pishiriqlar o‘z oshxonamizda kunlik yangi mahsulotlardan tayyorlanadi.
+          </p>
+          <div class="quote-box">
+            “Yaxshi qahva shoshilmasdan ichilganda o‘zining haqiqiy ta’mini ochadi.”
+          </div>
+        </div>
+
+        <div class="form-card sans" id="band-qilish">
+          <h3 style="margin-bottom: 14px;">Stol band qilish</h3>
+          <form id="bookingForm">
+            <div class="form-row">
+              <div class="field">
+                <label for="guestName">Ismingiz</label>
+                <input type="text" id="guestName" placeholder="Masalan: Dilshod" required />
+              </div>
+              <div class="field">
+                <label for="guestPhone">Telefon raqam</label>
+                <input type="tel" id="guestPhone" placeholder="+998 90 123 45 67" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="guestDate">Sana va vaqt</label>
+                <input type="datetime-local" id="guestDate" required />
+              </div>
+              <div class="field">
+                <label for="guestCount">Mehmonlar soni</label>
+                <select id="guestCount">
+                  <option value="2 kishi">2 kishi</option>
+                  <option value="4 kishi">4 kishi</option>
+                  <option value="6 kishi">6 kishi</option>
+                  <option value="8+ kishi">8+ kishi (katta stol)</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Band qilishni tasdiqlash</button>
+            <p class="msg" id="bookingMsg" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sans">
+    <div class="container">
+      <p>© <span id="year"></span> Baraka Roastery & Kitchen • Toshkent shahri</p>
+    </div>
+  </footer>
+
+  <!-- SAVATCHA DRAWER -->
+  <div class="drawer-overlay sans" id="cartOverlay">
+    <div class="drawer">
+      <div>
+        <div class="drawer-head">
+          <h3>Sizning buyurtmangiz</h3>
+          <button class="qty-btn" id="closeCartBtn" aria-label="Yopish">✕</button>
+        </div>
+      </div>
+
+      <div class="cart-items" id="cartItems">
+        <p style="color: var(--muted);">Savatcha hozircha bo‘sh.</p>
+      </div>
+
+      <div style="border-top: 1px solid var(--border); padding-top: 14px;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 14px; font-size: 1.05rem;">
+          <span>Jami summa:</span>
+          <strong id="cartTotal">0 so‘m</strong>
+        </div>
+        <button class="btn btn-primary" id="checkoutBtn" style="width: 100%;">Buyurtma berish</button>
+        <p class="msg" id="orderMsg"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const menuData = [
+      { id: 1, name: "Kapuchino", cat: "qahva", price: 28000, emoji: "☕", desc: "Ikki hissa espresso va mayin sut ko‘pigi." },
+      { id: 2, name: "Pistali Raf", cat: "qahva", price: 36000, emoji: "🥛", desc: "Tabiiy pista pastasi va qaymoqli maxsus qahva." },
+      { id: 3, name: "Ko‘k choy va Yalpiz", cat: "qahva", price: 22000, emoji: "🫖", desc: "Yangi yalpiz barglari va asal bilan damlangan choy." },
+      { id: 4, name: "Shakshuka nonushtasi", cat: "nonushta", price: 48000, emoji: "🍳", desc: "Pomidor sousida pishirilgan tuxum va issiq non." },
+      { id: 5, name: "Avokado Tost", cat: "nonushta", price: 52000, emoji: "🥑", desc: "Qovurilgan javdar noni, avokado va pashot tuxum." },
+      { id: 6, name: "Bodomli Kruassan", cat: "shirinlik", price: 26000, emoji: "🥐", desc: "Qarsildoq qatlamali xamir va bodom kremi." },
+      { id: 7, name: "San-Sebastyan Chizkeyk", cat: "shirinlik", price: 38000, emoji: "🍰", desc: "Issiq shokolad sousi bilan tortiladigan yumshoq chizkeyk." },
+      { id: 8, name: "Asalli Tort (Medovik)", cat: "shirinlik", price: 32000, emoji: "🍯", desc: "Uy retsepti bo‘yicha tayyorlangan smetanali tort." }
+    ];
+
+    const cart = {};
+    const menuGrid = document.getElementById("menuGrid");
+    const cartCount = document.getElementById("cartCount");
+    const cartItems = document.getElementById("cartItems");
+    const cartTotal = document.getElementById("cartTotal");
+
+    function formatPrice(num) {
+      return num.toLocaleString("uz-UZ") + " so‘m";
+    }
+
+    function renderMenu(category = "all") {
+      const filtered = category === "all" ? menuData : menuData.filter(item => item.cat === category);
+      menuGrid.innerHTML = filtered.map(item => `
+        <article class="dish-card">
+          <div>
+            <div class="dish-top">
+              <span class="dish-emoji">${item.emoji}</span>
+              <span class="dish-price">${formatPrice(item.price)}</span>
+            </div>
+            <h3>${item.name}</h3>
+            <p>${item.desc}</p>
+          </div>
+          <button class="add-btn" onclick="addToCart(${item.id})">+ Savatchaga qo‘shish</button>
+        </article>
+      `).join("");
+    }
+
+    window.addToCart = function(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      updateCartUI();
+    };
+
+    window.changeQty = function(id, delta) {
+      if (!cart[id]) return;
+      cart[id] += delta;
+      if (cart[id] <= 0) delete cart[id];
+      updateCartUI();
+    };
+
+    function updateCartUI() {
+      const entries = Object.entries(cart);
+      let totalQty = 0;
+      let totalSum = 0;
+
+      if (entries.length === 0) {
+        cartItems.innerHTML = `<p style="color: var(--muted);">Savatcha hozircha bo‘sh.</p>`;
+      } else {
+        cartItems.innerHTML = entries.map(([id, qty]) => {
+          const product = menuData.find(p => p.id === Number(id));
+          totalQty += qty;
+          totalSum += product.price * qty;
+          return `
+            <div class="cart-item">
+              <div>
+                <strong>${product.name}</strong>
+                <div style="font-size: 0.85rem; color: var(--muted);">${formatPrice(product.price * qty)}</div>
+              </div>
+              <div class="qty-controls">
+                <button class="qty-btn" onclick="changeQty(${id}, -1)">−</button>
+                <span>${qty}</span>
+                <button class="qty-btn" onclick="changeQty(${id}, 1)">+</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      cartCount.textContent = totalQty;
+      cartTotal.textContent = formatPrice(totalSum);
+    }
+
+    // Kategoriya filtrlash
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderMenu(btn.dataset.cat);
+      });
+    });
+
+    // Savatchani ochish/yopish
+    const cartOverlay = document.getElementById("cartOverlay");
+    document.getElementById("openCartBtn").addEventListener("click", () => cartOverlay.classList.add("open"));
+    document.getElementById("closeCartBtn").addEventListener("click", () => cartOverlay.classList.remove("open"));
+    cartOverlay.addEventListener("click", (e) => {
+      if (e.target === cartOverlay) cartOverlay.classList.remove("open");
+    });
+
+    // Buyurtma berish
+    document.getElementById("checkoutBtn").addEventListener("click", () => {
+      const orderMsg = document.getElementById("orderMsg");
+      if (Object.keys(cart).length === 0) {
+        orderMsg.textContent = "Avval menyudan mahsulot tanlang.";
+        return;
+      }
+      for (const key in cart) delete cart[key];
+      updateCartUI();
+      orderMsg.textContent = "Buyurtmangiz qabul qilindi! Tez orada tayyor bo‘ladi.";
+    });
+
+    // Stol band qilish
+    document.getElementById("bookingForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("guestName").value.trim();
+      const count = document.getElementById("guestCount").value;
+      document.getElementById("bookingMsg").textContent =
+        `Rahmat, ${name}! ${count} uchun stol band qilindi.`;
+      e.target.reset();
+    });
+
+    renderMenu();
+  </script>
+</body>
+</html>
